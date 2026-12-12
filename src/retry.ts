@@ -67,6 +67,7 @@ export const REPLAYABLE_READS: ReadonlySet<string> = new Set([
   BILLING + "GetBillingState",
   BILLING + "GetFormationTokenUsage",
   PLATFORM + "ListLocations",
+  PLATFORM + "GetCapabilities",
 ]);
 
 /** Writes whose safety depends on the request; decided in {@link safeToReplay}. */
