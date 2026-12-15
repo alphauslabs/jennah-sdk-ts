@@ -31,6 +31,7 @@ const DATA = "/jennahapi.datastore.v1.DataService/";
 const AUTH = "/jennahapi.auth.v1.AuthService/";
 const APPROVAL = "/jennahapi.approval.v1.ApprovalService/";
 const BILLING = "/jennahapi.billing.v1.BillingService/";
+const GATEWAY = "/jennahapi.gateway.v1.GatewayService/";
 const PLATFORM = "/jennahapi.platform.v1.PlatformService/";
 
 /**
@@ -66,6 +67,11 @@ export const REPLAYABLE_READS: ReadonlySet<string> = new Set([
   APPROVAL + "DescribeApprovalByToken",
   BILLING + "GetBillingState",
   BILLING + "GetFormationTokenUsage",
+  GATEWAY + "GetGatewayStatus",
+  GATEWAY + "ListGatewayPolicies",
+  GATEWAY + "ListGatewayBudgets",
+  GATEWAY + "ListGatewayEvents",
+  GATEWAY + "GetGatewayUsage",
   PLATFORM + "ListLocations",
   PLATFORM + "GetCapabilities",
 ]);
@@ -145,6 +151,11 @@ export const NEVER_REPLAY: ReadonlySet<string> = new Set([
   BILLING + "ResolveMarketplaceRegistration",
   // Commits the enterprise to more spend, and records each change.
   BILLING + "SetFormationOverageCap",
+  // Gateway policy and budget mutations: administrative writes retried knowingly.
+  GATEWAY + "UpsertGatewayPolicy",
+  GATEWAY + "DeleteGatewayPolicy",
+  GATEWAY + "UpsertGatewayBudget",
+  GATEWAY + "DeleteGatewayBudget",
 ]);
 
 /**

@@ -43,6 +43,7 @@ import { BillingService } from "./gen/jennah/billing/v1/billing_pb.js";
 import { DataService } from "./gen/jennah/datastore/v1/data_pb.js";
 import { DatasetService } from "./gen/jennah/datastore/v1/dataset_pb.js";
 import { SchemaService } from "./gen/jennah/datastore/v1/schema_pb.js";
+import { GatewayService } from "./gen/jennah/gateway/v1/gateway_pb.js";
 import { PlatformService } from "./gen/jennah/platform/v1/platform_pb.js";
 import { credentialedInterceptors, renewing, type RetryPolicy } from "./transport.js";
 
@@ -71,6 +72,7 @@ export const SERVICES = {
   auth: AuthService,
   approvals: ApprovalService,
   billing: BillingService,
+  gateway: GatewayService,
   platform: PlatformService,
 } as const;
 
@@ -203,6 +205,7 @@ export class Client {
   readonly auth: ServiceClient<typeof AuthService>;
   readonly approvals: ServiceClient<typeof ApprovalService>;
   readonly billing: ServiceClient<typeof BillingService>;
+  readonly gateway: ServiceClient<typeof GatewayService>;
   readonly platform: ServiceClient<typeof PlatformService>;
 
   readonly #source: CredentialSource;
@@ -231,6 +234,7 @@ export class Client {
     this.auth = this.service(SERVICES.auth);
     this.approvals = this.service(SERVICES.approvals);
     this.billing = this.service(SERVICES.billing);
+    this.gateway = this.service(SERVICES.gateway);
     this.platform = this.service(SERVICES.platform);
 
     if (this.#source instanceof SessionSource) {
