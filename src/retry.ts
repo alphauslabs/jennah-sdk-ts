@@ -72,6 +72,7 @@ export const REPLAYABLE_READS: ReadonlySet<string> = new Set([
   GATEWAY + "ListGatewayBudgets",
   GATEWAY + "ListGatewayEvents",
   GATEWAY + "GetGatewayUsage",
+  GATEWAY + "ListGatewayTokens",
   PLATFORM + "ListLocations",
   PLATFORM + "GetCapabilities",
 ]);
@@ -151,11 +152,13 @@ export const NEVER_REPLAY: ReadonlySet<string> = new Set([
   BILLING + "ResolveMarketplaceRegistration",
   // Commits the enterprise to more spend, and records each change.
   BILLING + "SetFormationOverageCap",
-  // Gateway policy and budget mutations: administrative writes retried knowingly.
+  // Gateway policy, budget, and token mutations: administrative writes retried knowingly.
   GATEWAY + "UpsertGatewayPolicy",
   GATEWAY + "DeleteGatewayPolicy",
   GATEWAY + "UpsertGatewayBudget",
   GATEWAY + "DeleteGatewayBudget",
+  GATEWAY + "CreateGatewayToken",
+  GATEWAY + "RevokeGatewayToken",
 ]);
 
 /**
