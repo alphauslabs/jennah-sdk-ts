@@ -39,6 +39,7 @@ import { MemoryService } from "./gen/jennah/agent/v1/memory_pb.js";
 import { ScopeService } from "./gen/jennah/agent/v1/scope_pb.js";
 import { ApprovalService } from "./gen/jennah/approval/v1/approval_pb.js";
 import { AuthService } from "./gen/jennah/auth/v1/auth_pb.js";
+import { OAuthService } from "./gen/jennah/auth/v1/oauth_pb.js";
 import { BillingService } from "./gen/jennah/billing/v1/billing_pb.js";
 import { DataService } from "./gen/jennah/datastore/v1/data_pb.js";
 import { DatasetService } from "./gen/jennah/datastore/v1/dataset_pb.js";
@@ -70,6 +71,7 @@ export const SERVICES = {
   schema: SchemaService,
   data: DataService,
   auth: AuthService,
+  oauth: OAuthService,
   approvals: ApprovalService,
   billing: BillingService,
   gateway: GatewayService,
@@ -203,6 +205,7 @@ export class Client {
   readonly schema: ServiceClient<typeof SchemaService>;
   readonly data: ServiceClient<typeof DataService>;
   readonly auth: ServiceClient<typeof AuthService>;
+  readonly oauth: ServiceClient<typeof OAuthService>;
   readonly approvals: ServiceClient<typeof ApprovalService>;
   readonly billing: ServiceClient<typeof BillingService>;
   readonly gateway: ServiceClient<typeof GatewayService>;
@@ -232,6 +235,7 @@ export class Client {
     this.schema = this.service(SERVICES.schema);
     this.data = this.service(SERVICES.data);
     this.auth = this.service(SERVICES.auth);
+    this.oauth = this.service(SERVICES.oauth);
     this.approvals = this.service(SERVICES.approvals);
     this.billing = this.service(SERVICES.billing);
     this.gateway = this.service(SERVICES.gateway);

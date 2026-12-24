@@ -29,6 +29,7 @@ const DATASET = "/jennahapi.datastore.v1.DatasetService/";
 const SCHEMA = "/jennahapi.datastore.v1.SchemaService/";
 const DATA = "/jennahapi.datastore.v1.DataService/";
 const AUTH = "/jennahapi.auth.v1.AuthService/";
+const OAUTH = "/jennahapi.auth.v1.OAuthService/";
 const APPROVAL = "/jennahapi.approval.v1.ApprovalService/";
 const BILLING = "/jennahapi.billing.v1.BillingService/";
 const GATEWAY = "/jennahapi.gateway.v1.GatewayService/";
@@ -61,6 +62,8 @@ export const REPLAYABLE_READS: ReadonlySet<string> = new Set([
   AUTH + "ListRoles",
   AUTH + "GetRole",
   AUTH + "PollDeviceLogin",
+  OAUTH + "DescribeOAuthRequest",
+  OAUTH + "ListOAuthGrants",
   APPROVAL + "GetApproval",
   APPROVAL + "ListApprovals",
   APPROVAL + "ListApprovers",
@@ -134,6 +137,15 @@ export const NEVER_REPLAY: ReadonlySet<string> = new Set([
   AUTH + "Logout",
   AUTH + "CreateApiKey",
   AUTH + "RevokeApiKey",
+  // OAuth 2.1 authorization server mutations and token exchanges. Replaying a
+  // code exchange or refresh triggers single-use or reuse revocation.
+  OAUTH + "RegisterOAuthClient",
+  OAUTH + "StartOAuthAuthorization",
+  OAUTH + "ApproveOAuthRequest",
+  OAUTH + "DenyOAuthRequest",
+  OAUTH + "ExchangeOAuthToken",
+  OAUTH + "RevokeOAuthToken",
+  OAUTH + "RevokeOAuthGrant",
   // Ripple sign-in: a replayed wrong password counts toward Ripple's lockout,
   // a replayed email-code request sends another email.
   AUTH + "RipplePasswordLogin",
