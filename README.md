@@ -1,8 +1,11 @@
 ## jennah-sdk-ts
 
-The TypeScript SDK for [Jennah](https://jennah.nightblue.io/), the memory and
-context platform for AI agents. It works the same from plain JavaScript: the
-package ships compiled JavaScript with its type declarations.
+The TypeScript SDK for [Jennah](https://getjennah.alphaus.cloud/), the
+governance control plane (LLM and MCP policies, gateway-enforced human
+approvals, fail-closed USD and token budgets, model pricing, and remote
+gateways) and shared memory and context platform (unified agent memory,
+datasets, and human approvals) for AI agents. It works the same from plain
+JavaScript: the package ships compiled JavaScript with its type declarations.
 
 ```sh
 npm install jennah-sdk-ts
@@ -17,7 +20,7 @@ browser application should call your own server, and your server calls Jennah.
 
 ## Store and recall a memory
 
-Sign in once with the [`jnh` CLI](https://jennah.nightblue.io/docs/cli/)
+Sign in once with the [`jnh` CLI](https://getjennah.alphaus.cloud/docs/cli/)
 (`jnh login`), or set `JENNAH_API_KEY`. Then:
 
 ```ts
@@ -71,12 +74,15 @@ connection, so every operation is callable directly:
 await client.scopes.listScopes({});
 await client.memory.inspectMemory({ agentInstanceId });
 await client.datasets.listDatasets({});
+await client.gateway.getGatewayStatus({});
+await client.gateway.listGatewayTokens({});
 ```
 
 The services are `agents`, `memory`, `scopes`, `datasets`, `schema`, `data`,
-`auth`, `approvals`, `billing` and `platform`. For a service added after your
-SDK version, `client.service(SomeService)` binds it the same way. Never build
-your own transport to reach one: you would lose credential renewal.
+`auth`, `oauth`, `approvals`, `billing`, `gateway`, and `platform`. For a
+service added after your SDK version, `client.service(SomeService)` binds it the
+same way. Never build your own transport to reach one: you would lose
+credential renewal.
 
 Requests are plain objects, and the types check them. The message types
 themselves live in the generated modules, for example:
@@ -89,6 +95,15 @@ import type {
 
 Every call takes an options object as its second argument, with `timeoutMs`
 and `signal` (an `AbortSignal`).
+
+## Connection
+
+By default the client connects over TLS to `jennah-grpc.alphaus.cloud:443`
+(`DEFAULT_ENDPOINT`). This is distinct from the HTTP gateway at
+`jennah.alphaus.cloud`. For self-hosted deployments, pass `endpoint` with your
+gRPC server address (and `insecure: true` only for local or test servers without
+TLS). Call `client.close()` when done, or declare the client with `using`
+(`Symbol.dispose`).
 
 ## Errors
 
@@ -108,15 +123,17 @@ try {
 }
 ```
 
-The SDK's own errors are `NoCredentialError`, `CorruptSessionError`,
-`SessionExpiredError`, `CredentialRefusedError` and `SessionPersistError`.
-`isUnauthenticated(err)` and `isTransient(err)` cover the two statuses most
-callers branch on.
+The SDK's own errors (all extending `JennahError`) are `NoCredentialError`,
+`CorruptSessionError`, `SessionExpiredError`, `CredentialRefusedError`, and
+`SessionPersistError`. `isUnauthenticated(err)` and `isTransient(err)` cover the
+two statuses most callers branch on.
 
 Calls that are safe to repeat are retried automatically after an `Unavailable`
-answer: reads, and writes the request proves idempotent (for example a
-`commitData` with an `idempotencyKey`). Nothing else is retried. Pass
-`retry: { disabled: true }` or your own `maxAttempts` to change that.
+answer: reads, and writes the request proves idempotent (`commitMemory` without
+`log`, `commitData` with `idempotencyKey`, `createApproval` with `requestKey`,
+and `formMemory` / `submitFormation` with `formationKey`). Nothing else is
+retried. Pass `retry: { disabled: true }` or your own `maxAttempts` to change
+that.
 
 ## Credentials
 
