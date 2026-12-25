@@ -75,6 +75,7 @@ export const REPLAYABLE_READS: ReadonlySet<string> = new Set([
   GATEWAY + "ListGatewayBudgets",
   GATEWAY + "ListGatewayEvents",
   GATEWAY + "GetGatewayUsage",
+  GATEWAY + "GetGatewayUsageSeries",
   GATEWAY + "ListGatewayTokens",
   GATEWAY + "ListGatewayPrices",
   GATEWAY + "ResolveGatewayPrice",
